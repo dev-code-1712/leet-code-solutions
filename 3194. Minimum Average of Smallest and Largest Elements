@@ -1,0 +1,26 @@
+class Solution {
+    public double minimumAverage(int[] nums) {
+        float minavg = 50.0f;
+        List<Integer> list = new ArrayList<>();
+        for(int val:nums) {
+            list.add(val);
+        }
+        for(int i=0; i<nums.length/2; i++) {
+            Integer min = 51, max = 0;
+            for(Integer val:list) {
+                if(min > val)
+                    min = val;
+                if(max < val)
+                    max = val; 
+            }
+            
+            float avg = (min+max+0.0f)/2;
+            if(minavg > avg)
+                minavg = avg;
+            
+            list.remove(min);
+            list.remove(max);
+        }
+        return minavg;
+    }
+}

@@ -1,0 +1,20 @@
+class Solution {
+    public int smallestIndex(int[] nums) {
+        int min = nums.length;
+        for(int i=0; i<nums.length; i++) {
+            if(i == findsumdigits(nums[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private int findsumdigits(int val) {
+        int sum = 0;
+        while(val > 0) {
+            sum += val%10;
+            val /= 10;
+        }
+        return sum;
+    }
+}
