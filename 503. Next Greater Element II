@@ -1,0 +1,19 @@
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        int n = nums.length;
+        int[] result = new int[n];
+        for(int i=0; i<n; i++) {
+            int max = nums[i];
+            int pos = i;
+            for(int j=0; j<n; j++) {
+                pos = (pos+1) % n;
+                if(max < nums[pos]) {
+                    max = nums[pos];
+                    break;
+                }
+            }
+            result[i] = nums[i] != max ? max : -1;
+        }
+        return result;
+    }
+}
