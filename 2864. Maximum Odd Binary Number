@@ -1,0 +1,21 @@
+class Solution {
+    public String maximumOddBinaryNumber(String s) {
+        String result = "", suffix="", prefix="";
+        boolean last = false;
+
+        for(int i=0; i<s.length(); i++) {
+            if(s.charAt(i) == '0') 
+                result += s.charAt(i);
+            else if(s.charAt(i) == '1') {
+                if(last == false) {
+                    suffix = "1";
+                    last = true;
+                }
+                else
+                    prefix += "1";
+            }
+        }
+        result = prefix + result + suffix;
+        return result;
+    }
+}
