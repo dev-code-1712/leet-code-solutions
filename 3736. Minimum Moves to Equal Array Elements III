@@ -1,0 +1,13 @@
+class Solution {
+    public int minMoves(int[] nums) {
+        int max = 0, count = 0;
+        for(int val:nums) {
+            if(max < val)
+                max = val;
+        }
+        for(int val:nums) {
+            count += (max-val);
+        } 
+        return count;
+    }
+}
