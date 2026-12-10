@@ -1,0 +1,15 @@
+class Solution {
+    public int addedInteger(int[] nums1, int[] nums2) {
+        int a = 1001, b = 1001;
+        for(int val : nums1) {
+            if(val < a)
+                a = val;
+        }
+
+        for(int val : nums2) {
+            if(val < b)
+                b = val;
+        }
+        return b-a;
+    }
+}
