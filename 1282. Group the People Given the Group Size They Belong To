@@ -1,0 +1,38 @@
+class Solution {
+    public List<List<Integer>> groupThePeople(int[] groupSizes) {
+
+        Map<Integer, List<Integer>> map = new TreeMap();
+        for(int i=0; i<groupSizes.length; i++) {
+            int val = groupSizes[i];
+            if(map.containsKey(val))
+                map.get(val).add(i);
+            else {
+                List<Integer> list = new ArrayList();
+                list.add(i);
+                map.put(val, list);
+            }
+        }
+
+        List<List<Integer>> flist = new ArrayList<>();
+        for(int val : map.keySet()) {
+            List<Integer> list = map.get(val);
+            if(val == list.size()) {
+                flist.add(list);
+            } else {
+                List<Integer> tlist = new ArrayList();
+                int count = 0;
+                for(int pos : list) {
+                    tlist.add(pos);
+                    count ++;
+                    if(val == count) {
+                        flist.add(tlist);
+                        tlist = new ArrayList();
+                        count = 0;
+                    }
+                }
+            }
+        }
+
+        return flist;
+    }
+}
