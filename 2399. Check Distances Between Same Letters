@@ -1,0 +1,15 @@
+class Solution {
+    public boolean checkDistances(String s, int[] distance) {
+        for(int i=0; i<26; i++) {
+
+            char ch = (char)('a'+i);
+            int spos = s.indexOf(ch);
+            if(spos != -1) {
+                int epos = s.lastIndexOf(ch);
+                if(distance[i] != epos-spos-1)
+                    return false;
+            }
+        }
+        return true;
+    }
+}
