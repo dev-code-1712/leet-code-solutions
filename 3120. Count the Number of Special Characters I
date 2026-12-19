@@ -1,0 +1,22 @@
+class Solution {
+    public int numberOfSpecialChars(String word) {
+        int[] lowers = new int[26];
+        int[] uppers = new int[26];
+
+        for(int i=0; i<word.length(); i++) {
+            char ch = word.charAt(i);
+            if(ch >= 'a' && ch <='z')
+                lowers[ch-'a'] ++;
+            
+            if(ch >= 'A' && ch <='Z')
+                uppers[ch-'A'] ++;
+        }
+        int count = 0;
+        for(int i=0; i<26; i++) {
+            if(lowers[i] > 0 && uppers[i] > 0)
+                count++;
+        }
+
+        return count;
+    }
+}
