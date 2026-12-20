@@ -1,0 +1,45 @@
+class BrowserHistory {
+    List<String> list = null;
+    int pos = -1;
+    public BrowserHistory(String homepage) {
+        list = new ArrayList<>();
+        list.add(homepage);
+        pos = 0; 
+
+    }
+    
+    public void visit(String url) {
+        pos++;
+        if(pos < list.size()) {
+            list = list.subList(0, pos);
+        } 
+        list.add(url);
+        
+    }
+    
+    public String back(int steps) {
+        pos = pos - steps;
+        if(pos < 0)
+            pos = 0;
+        String str = list.get(pos);
+        return str;
+    }
+    
+    public String forward(int steps) {
+
+        pos = pos + steps;
+        if(pos > list.size() - 1)
+            pos = list.size() - 1;
+
+        String str = list.get(pos);
+        return str;   
+    }
+}
+
+/**
+ * Your BrowserHistory object will be instantiated and called as such:
+ * BrowserHistory obj = new BrowserHistory(homepage);
+ * obj.visit(url);
+ * String param_2 = obj.back(steps);
+ * String param_3 = obj.forward(steps);
+ */

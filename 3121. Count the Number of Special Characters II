@@ -1,0 +1,51 @@
+class Solution {
+    public int numberOfSpecialChars(String word) {
+        int[] lowers = new int[26];
+        int[] uppers = new int[26];
+        Map<Integer, List<Integer>> lpos = new HashMap();
+        int[] upos = new int[26];
+
+        for(int i=0; i<word.length(); i++) {
+            char ch = word.charAt(i);
+            if(ch >= 'a' && ch <='z') {
+                int pos = ch-'a';
+                lowers[pos] ++;
+
+                if(lpos.containsKey(pos)) {
+                    lpos.get(pos).add(i+1);
+                } else {
+                    List<Integer> list = new ArrayList();
+                    list.add(i+1);
+                    lpos.put(pos, list);    
+                }
+                
+            }
+            
+            if(ch >= 'A' && ch <='Z') {
+                int pos = ch-'A';
+                uppers[ch-'A'] ++;
+                if(upos[pos] == 0)
+                    upos[pos] = i+1;
+            }
+        }
+
+        int count = 0;
+        for(int i=0; i<26; i++) {
+            
+            if(lowers[i] > 0 && uppers[i] > 0) {
+                boolean flag = true;
+                for(int val : lpos.get(i)) {
+                    if(val > upos[i]) {
+                        flag = false;
+                        break;
+                    }
+                }
+                if(flag)
+                    count ++;
+            }
+
+        }
+
+        return count;
+    }
+}
