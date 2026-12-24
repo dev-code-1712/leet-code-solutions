@@ -1,0 +1,46 @@
+class Solution {
+    public int clumsy(int n) {
+        int count = 1, sum = n, minus = 0;
+        List<Integer> list = new ArrayList();
+        for(int i=n-1; i>0; i--) {
+        	
+            if(count == 1) {
+            	sum *= i;
+            }
+            else if(count == 2) {
+            	sum /= i;
+            }
+            else if(count == 3) {
+            	
+                if(list.isEmpty())
+                	sum += i;
+                else
+                	sum = sum * -1 + i;
+                
+                list.add(sum);
+                sum = 1;
+            }
+            else if(count == 4) {
+            	minus ++;
+            	sum = i;
+            }
+
+            count ++;
+            if(count == 5)
+                count = 1;
+            
+        }
+        
+        if(list.isEmpty())
+        	list.add(sum);
+        else
+        	list.add(-1*sum);
+
+        sum = list.getFirst();
+        for(int i=1; i<=minus; i++) {
+            sum += list.get(i);
+        }
+        System.out.println(sum);
+        return sum;  
+    }
+}
