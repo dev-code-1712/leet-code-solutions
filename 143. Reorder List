@@ -1,0 +1,58 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public void reorderList(ListNode head) {
+        if(head.next == null)
+            return;
+        
+        List<Integer> list = new ArrayList();
+        ListNode temp = head;
+        while(temp != null) {
+            list.add(temp.val);
+            temp = temp.next;
+        }
+        
+        ListNode nhead = null, ntail = null;
+        int n = list.size(), i = 0;
+        while(i < n/2) {
+            int x = list.get(i);
+
+            ListNode node = new ListNode(x); 
+            if(nhead == null) {
+                nhead = ntail = node;
+            } else {
+                ntail.next = node;
+                ntail = node;
+            }
+
+            if(i != n-i-1) {
+                int y = list.get(n-i-1);
+                node = new ListNode(y);
+                ntail.next = node;
+                ntail = node;
+            }
+
+            i++;
+        }
+        if(i==n-i-1) {
+            int y = list.get(i);
+            ListNode node = new ListNode(y);
+            ntail.next = node;
+            ntail = node;
+        }
+        for(int ii=0; ii<n; ii++) {
+            head.val = nhead.val;
+            head = head.next;
+            nhead = nhead.next;
+        } 
+    }
+    
+}

@@ -1,0 +1,50 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode reverseEvenLengthGroups(ListNode head) {
+        List<Integer> list = new ArrayList<>();
+        ListNode temp = head;
+        while(temp != null) {
+            list.add(temp.val);
+            temp = temp.next;
+        }
+
+        int count = 1, n = list.size(), total = 0;
+        List<Integer> flist = new ArrayList<>();
+
+        while(total <= n-1) {
+            List<Integer> sublist = null;
+            if(total+count > n)
+                sublist = list.subList(total, n);
+            else
+                sublist = list.subList(total, total+count);
+            
+            if(sublist.size() % 2 == 0) 
+                Collections.reverse(sublist);
+                
+            flist.addAll(sublist);
+            total += count;
+            count ++;
+
+        }
+        ListNode fhead = null, ftail = null;
+        for(int val:flist) {
+            ListNode node = new ListNode(val);
+            if(fhead == null)
+                fhead = ftail = node;
+            else {
+                ftail.next = node;
+                ftail = node;
+            }
+        }
+        return fhead;
+    }
+}
