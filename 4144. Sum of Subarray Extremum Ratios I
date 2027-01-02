@@ -1,0 +1,23 @@
+class Solution {
+    public double extremumRatioSum(int[] nums) {
+        double sum = 0.0;
+        for(int i=0; i<nums.length; i++) {
+            for(int j=i; j<nums.length; j++) {
+                sum += findextremum(i, j, nums);
+            }
+        }
+        return sum;   
+    }
+
+    double findextremum(int i, int j, int[] nums) {
+        int min = nums[i], max = nums[i];
+        for(int x=i+1; x<=j; x++) {
+            if(min > nums[x])
+                min = nums[x];
+            
+            if(max < nums[x])
+                max = nums[x];
+        }
+        return 1.0 * max / min;
+    }
+}
